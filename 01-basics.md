@@ -25,7 +25,7 @@ TCP connections normally start with a **three-way handshake**:
 Nmap's default scan (`-sS`, the **SYN scan**) sends the `SYN` packet and looks only at the reply — it never completes the handshake. This makes it fast and, because no full connection is logged by many applications, relatively quiet. This is sometimes called a "half-open scan."
 
 | Nmap sends | Target replies | Nmap concludes |
-
+|---|---|---|
 | SYN | SYN-ACK | Port is **open** |
 | SYN | RST | Port is **closed** |
 | SYN | *(nothing)* | Port is **filtered** (likely a firewall dropping packets) |
@@ -33,13 +33,13 @@ Nmap's default scan (`-sS`, the **SYN scan**) sends the `SYN` packet and looks o
 ## The six port states Nmap reports
 
 | State | Meaning |
-
--| **open** | An application is actively accepting connections on this port |
--| **closed** | Port is reachable but no application is listening |
--| **filtered** | Nmap can't tell if the port is open — a firewall, filter, or other obstacle is blocking probes |
--| **unfiltered** | Port is reachable but Nmap can't determine open/closed (seen with ACK scans) |
--| **open\|filtered** | Nmap can't tell if open or filtered — no response received (common with UDP) |
--| **closed\|filtered** | Nmap can't tell if closed or filtered |
+|---|---|
+| **open** | An application is actively accepting connections on this port |
+| **closed** | Port is reachable but no application is listening |
+| **filtered** | Nmap can't tell if the port is open — a firewall, filter, or other obstacle is blocking probes |
+| **unfiltered** | Port is reachable but Nmap can't determine open/closed (seen with ACK scans) |
+| **open\|filtered** | Nmap can't tell if open or filtered — no response received (common with UDP) |
+| **closed\|filtered** | Nmap can't tell if closed or filtered |
 
 most of what Nmap "finds" is really an inference based on the *absence* or *shape* of a response, not a direct answer from the target.
 
