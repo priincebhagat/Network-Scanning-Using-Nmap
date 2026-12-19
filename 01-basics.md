@@ -34,12 +34,12 @@ Nmap's default scan (`-sS`, the **SYN scan**) sends the `SYN` packet and looks o
 
 | State | Meaning |
 
-| **open** | An application is actively accepting connections on this port |
-| **closed** | Port is reachable but no application is listening |
-| **filtered** | Nmap can't tell if the port is open — a firewall, filter, or other obstacle is blocking probes |
-| **unfiltered** | Port is reachable but Nmap can't determine open/closed (seen with ACK scans) |
-| **open\|filtered** | Nmap can't tell if open or filtered — no response received (common with UDP) |
-| **closed\|filtered** | Nmap can't tell if closed or filtered |
+-| **open** | An application is actively accepting connections on this port |
+-| **closed** | Port is reachable but no application is listening |
+-| **filtered** | Nmap can't tell if the port is open — a firewall, filter, or other obstacle is blocking probes |
+-| **unfiltered** | Port is reachable but Nmap can't determine open/closed (seen with ACK scans) |
+-| **open\|filtered** | Nmap can't tell if open or filtered — no response received (common with UDP) |
+-| **closed\|filtered** | Nmap can't tell if closed or filtered |
 
 most of what Nmap "finds" is really an inference based on the *absence* or *shape* of a response, not a direct answer from the target.
 
