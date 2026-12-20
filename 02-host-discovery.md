@@ -14,11 +14,13 @@ Before scanning ports, you first need to know which hosts on the network are act
 Before touching Nmap, a plain `ping` confirms the two VMs can reach each other at the network layer.
 
 **Command:**
-```bash
+```
 ping 192.168.170.129
 ```
 
 **Output:**
+
+![Ping output showing 0% packet loss between Kali and Metasploitable](./ping-output.png)
 
 30 packets transmitted, 30 received, 0% packet loss, round-trip min/avg/max/mdev = 0.331/5.312/66.716/13.759 ms
 
@@ -34,15 +36,30 @@ ping 192.168.170.129
 The `-sn` flag tells Nmap to skip port scanning entirely and just determine which hosts respond — this is Nmap's dedicated host discovery mode (sometimes still called a "ping scan," though it uses more than just ICMP under the hood).
 
 **Command:**
-```bash
+```
 sudo nmap -sn 192.168.170.0/24
 ```
 
 Note the `/24` — this isn't a single IP, it's CIDR notation telling Nmap to sweep the entire subnet (every address from `.1` to `.254`), not just one host. `sudo` is required because raw socket access is needed to craft the discovery probes; without it, Nmap fails with "Operation not permitted."
 
 **Output:**
-```
 
+![Nmap host discovery scan showing 4 hosts up on the subnet](./nmap-sn-scan.png)
+
+```
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-19 20:52 -0500
+Nmap scan report for 192.168.170.1
+Host is up (0.00078s latency).
+MAC Address: 00:50:56:C0:00:01 (VMware)
+Nmap scan report for 192.168.170.129
+Host is up (0.0029s latency).
+MAC Address: 00:0C:29:6A:31:0D (VMware)
+Nmap scan report for 192.168.170.254
+Host is up (0.00054s latency).
+MAC Address: 00:50:56:F7:1D:1C (VMware)
+Nmap scan report for 192.168.170.128
+Host is up.
+Nmap done: 256 IP addresses (4 hosts up) scanned in 10.92 seconds
 ```
 
 **Interpretation:**
