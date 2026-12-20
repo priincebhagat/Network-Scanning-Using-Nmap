@@ -14,13 +14,13 @@ Before scanning ports, you first need to know which hosts on the network are act
 Before touching Nmap, a plain `ping` confirms the two VMs can reach each other at the network layer.
 
 **Command:**
-```
+```bash
 ping 192.168.170.129
 ```
 
 **Output:**
 
-![Ping output showing 0% packet loss between Kali and Metasploitable](./ping-output.png)
+![Ping output showing 0% packet loss between Kali and Metasploitable](./screenshots/ping-output.png)
 
 30 packets transmitted, 30 received, 0% packet loss, round-trip min/avg/max/mdev = 0.331/5.312/66.716/13.759 ms
 
@@ -36,7 +36,7 @@ ping 192.168.170.129
 The `-sn` flag tells Nmap to skip port scanning entirely and just determine which hosts respond — this is Nmap's dedicated host discovery mode (sometimes still called a "ping scan," though it uses more than just ICMP under the hood).
 
 **Command:**
-```
+```bash
 sudo nmap -sn 192.168.170.0/24
 ```
 
@@ -44,7 +44,7 @@ Note the `/24` — this isn't a single IP, it's CIDR notation telling Nmap to sw
 
 **Output:**
 
-![Nmap host discovery scan showing 4 hosts up on the subnet](./nmap-sn-scan.png)
+![Nmap host discovery scan showing 4 hosts up on the subnet](./screenshots/nmap-sn-scan.png)
 
 ```
 Starting Nmap 7.991 ( https://nmap.org ) at 2026-12-19 20:52 -0500
