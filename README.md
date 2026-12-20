@@ -14,8 +14,8 @@ Nmap has dozens of flags and scan types, and it's easy to memorize commands with
 
 | Machine | Role | IP |
 |---|---|---|
-| Kali Linux | Attacker | 192.168.216.128 |
-| Metasploitable 2 | Target | 192.168.216.129 |
+| Kali Linux | Attacker | 192.168.170.128 |
+| Metasploitable 2 | Target | 192.168.170..129 |
 
 ## Contents
 
