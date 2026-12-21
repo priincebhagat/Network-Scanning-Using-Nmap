@@ -47,3 +47,5 @@ All scans in this repository were performed against systems I own (a personal la
 
 Prince Bhagat — B.Sc. IT student, building toward a career in cybersecurity (cloud security / penetration testing focus).
 [LinkedIn](https://www.linkedin.com/in/priincebhagat) · [GitHub](https://github.com/priincebhagat)
+
+**Next:** [01 — Basics](./0-Basics.md)
